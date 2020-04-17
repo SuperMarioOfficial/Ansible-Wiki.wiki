@@ -1,8 +1,9 @@
 ```yml
 - 
-  name: Play 1
-  hosts: all
-  become: true
+  hosts: localhost
+  gather_facts: false
+  connection: local
+  become: yes
     
   tasks:
   - name: install packages
