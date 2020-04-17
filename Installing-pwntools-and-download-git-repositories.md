@@ -1,0 +1,30 @@
+```yml
+- 
+  name: Play 1
+  hosts: all
+  become: true
+    
+  tasks:
+  - name: install packages
+    apt:
+      name: "{{ packages }}"
+    vars:
+      packages:
+      - python3-pip
+      - python3-setuptools 
+      - python3-wheel
+
+  - name: install pips
+    pip:
+      name: "{{pips}}"
+    vars:
+      pips:
+      - pwntools
+      
+  - name: gits
+    git:
+      name: "{{gits}}"
+    vars:
+      gits:
+      - 'https://github.com/s0md3v/Photon.git'
+```
