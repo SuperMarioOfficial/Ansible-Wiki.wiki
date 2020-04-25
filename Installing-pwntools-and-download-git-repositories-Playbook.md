@@ -28,5 +28,5 @@
       name: "{{gits}}"
     vars:
       gits:
-      - 'https://github.com/s0md3v/Photon.git'
+      - 'some git repository'
 ```
