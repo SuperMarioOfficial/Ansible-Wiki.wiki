@@ -1,2 +1,4 @@
-`apt update -y`
-`apt-get install ansible -y`
+```bash
+apt update -y
+apt-get install ansible -y
+```
