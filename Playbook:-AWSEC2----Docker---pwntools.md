@@ -12,6 +12,11 @@
       update_cache: "yes"
       force_apt_get: "yes"
 
+  - name: Install Python
+    raw: apt -y update && apt install -y python-minimal
+    raw: apt install python-pip
+    when: check_python.rc != 0
+
   - name: install packages
     apt:
       name: "{{ packages }}"
