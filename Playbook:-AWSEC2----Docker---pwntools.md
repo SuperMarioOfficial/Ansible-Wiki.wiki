@@ -15,7 +15,6 @@
   - name: Install Python
     raw: apt -y update && apt install -y python-minimal
     raw: apt install python-pip
-    when: check_python.rc != 0
 
   - name: install packages
     apt:
@@ -37,26 +36,13 @@
       - gnupg2
       - software-properties-common
 
-  - name: install pips
-    pip:
-      name: "{{pips}}"
-    vars:
-      pips:
-      - pwntools
-
   - name: Add Docker GPG apt Key
     apt_key:
       url: https://download.docker.com/linux/ubuntu/gpg
       state: present
 
-  - name: Save the current Ubuntu release version into a variable
-    shell: lsb_release -cs
-    register: ubuntu_version
-
-  - name: Add Docker Repository
-    apt_repository:
-      repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ubuntu_version.stdout }} stable"
-      state: present
+  - name: Add docker repo
+    raw: echo "deb [arch=amd64] https://download.docker.com/linux/debian buster stable" | sudo tee  /etc/apt/sources.list.d/docker.list
 
   - name: Update apt packages
     apt:
