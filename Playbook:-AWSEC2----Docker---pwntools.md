@@ -67,14 +67,9 @@
       - docker-ce-cli
       - containerd.io
 
-  - name: Bootstrap a host without python2 installed
+  - name: add Docker to sudoers 
     raw: groupadd docker ;  usermod -aG docker $USER ; newgrp docker 
 
-  - name: Confirm services are running
-     service:
-      name: "{{ item }}"
-      state: running
-     with_items: "{{ services }}"
 
 
 
